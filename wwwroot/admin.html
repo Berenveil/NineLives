@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Кабинет администратора — Nine Lives</title>
+    <link rel="icon" href="/images/logo.png">
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <script type="module" src="/js/admin.js"></script>
+</head>
+<body>
+<header>
+    <nav class="wrap top">
+        <span class="brand"><img src="/images/logo.png" alt="Nine Lives"></span>
+        <b>Кабинет администратора</b>
+        <div class="search" role="search">
+            <input aria-label="Поиск по сайту" type="search" placeholder="Поиск по играм и заказам" autocomplete="off">
+        </div>
+        <button class="button pale" id="logout">Выйти</button>
+    </nav>
+</header>
+<main class="wrap">
+    <p id="notice" class="error" role="alert" hidden></p>
+
+    <div class="section-title">
+        <h1>Заказы</h1>
+        <button type="button" class="button" id="new-stock">Новое поступление товара</button>
+    </div>
+    <p id="received" role="status" hidden></p>
+    <section id="stock-results" hidden>
+        <h2>Игры на складе</h2>
+        <div id="matches"></div>
+    </section>
+    <div class="toolbar">
+        <div class="tabs" id="filter-status"></div>
+        <span id="today"></span>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Заказ</th>
+                <th>Покупатель</th>
+                <th>Состав</th>
+                <th>Самовывоз</th>
+                <th>Сумма</th>
+                <th>Статус</th>
+                <th aria-label="Удаление заказа"></th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <p id="shown" aria-live="polite"></p>
+
+    <dialog id="change-status" aria-labelledby="modal-title">
+        <button type="button" class="close" aria-label="Закрыть" data-close>×</button>
+        <h2 id="modal-title"></h2>
+        <p id="info"></p>
+        <p id="comment"></p>
+        <div class="tabs" id="statuses">
+            <button data-status="1">Новый</button>
+            <button data-status="2">В работе</button>
+            <button data-status="3">Выполнен</button>
+        </div>
+        <p class="error" role="alert" hidden></p>
+        <button class="button dark" id="submit">Сохранить статус</button>
+        <button class="button pale" data-close>Отмена</button>
+    </dialog>
+    <dialog id="delete-order" aria-labelledby="delete-title" aria-describedby="delete-info delete-note">
+        <h2 id="delete-title"></h2>
+        <p id="delete-info"></p>
+        <p id="delete-note">Заказ исчезнет из истории покупателя. Остаток на складе не изменится. Отменить удаление нельзя.</p>
+        <p class="error" role="alert" hidden></p>
+        <button class="button dark" data-close autofocus>Отмена</button>
+        <button class="button pale" id="confirm-delete">Удалить заказ</button>
+    </dialog>
+
+    <dialog id="delivery" aria-labelledby="delivery-title">
+        <button class="close" aria-label="Закрыть" data-close>×</button>
+        <h2 id="delivery-title">Новое поступление товара</h2>
+        <form id="restock">
+            <label>Игра<select name="game" required></select></label>
+            <div id="balance" hidden>
+                <img alt="">
+                <div><b></b><p></p></div>
+            </div>
+            <label>Количество, шт.<input name="quantity" type="number" inputmode="numeric" min="1" step="1" placeholder="Сколько поступило" required></label>
+            <p class="error" role="alert" hidden></p>
+            <button type="submit" class="button">Добавить на склад</button>
+        </form>
+    </dialog>
+</main>
+<footer><div class="wrap copyright">© 2026 Nine Lives</div></footer>
+</body>
+</html>

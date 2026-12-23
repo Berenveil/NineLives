@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Корзина — Nine Lives</title>
+    <link rel="icon" href="/images/logo.png">
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/checkout.css">
+    <script type="module" src="/js/checkout.js"></script>
+</head>
+<body>
+<header id="shop-header"></header>
+<main class="wrap">
+    <p id="notice" class="error" role="alert" hidden></p>
+
+    <a class="back" href="/#catalog">Продолжить покупки</a>
+    <h1>Корзина</h1>
+    <section class="empty" hidden>
+        <h2>В корзине пока пусто</h2>
+        <p>Выберите игру в каталоге, чтобы оформить заказ.</p>
+        <a class="button" href="/#catalog">Перейти в каталог</a>
+    </section>
+    <div class="checkout" hidden>
+        <section id="cart" aria-label="Товары в корзине">
+            <div class="row heading">
+                <span>Товар</span>
+                <span>Цена</span>
+                <span>Кол-во</span>
+                <span>Стоимость</span>
+            </div>
+            <div id="items"></div>
+        </section>
+
+        <form id="order" hidden>
+            <h2>Детали заказа</h2>
+            <label>Товар<select name="game" required></select></label>
+            <div class="fields">
+                <label>Имя<input name="name" autocomplete="name" placeholder="Ваше имя" minlength="2" maxlength="100" required></label>
+                <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 (900) 000-00-00" maxlength="24" required></label>
+            </div>
+            <h3>Самовывоз</h3>
+            <p>Ежедневно с 10:00 до 21:00 по Москве. Заказ можно забрать в течение 30 дней.</p>
+            <div class="fields when">
+                <label>Дата
+                    <input name="date" type="date" aria-describedby="date-error" required>
+                    <span id="date-error" role="alert" hidden></span>
+                </label>
+                <label>Время<input name="time" type="time" min="10:00" max="20:59" required></label>
+            </div>
+            <label>Комментарий<textarea name="comment" maxlength="500" placeholder="Например, упакуйте игры в подарок"></textarea></label>
+            <p class="error" role="alert" hidden></p>
+        </form>
+
+        <aside>
+            <div class="summary">
+                <h2>Ваш заказ</h2>
+                <div id="totals" aria-live="polite"></div>
+                <p id="shortage" class="error" role="alert" hidden></p>
+                <a class="button" id="go-to-order" href="#order">Оформить заказ</a>
+                <button class="button" id="confirm" form="order" type="submit" hidden>Подтвердить заказ</button>
+                <p id="pickup">Самовывоз из магазина<br>Оплата при получении</p>
+            </div>
+            <p id="payment" hidden>Оплата при получении</p>
+        </aside>
+    </div>
+
+    <template id="cart-row">
+        <article class="row product">
+            <div class="item-info">
+                <img alt="">
+                <div>
+                    <b></b>
+                    <p class="inventory"></p>
+                    <p class="specs"></p>
+                </div>
+            </div>
+            <span class="unit"></span>
+            <div class="quantity">
+                <button type="button" aria-label="Уменьшить количество">−</button>
+                <span></span>
+                <button type="button" aria-label="Увеличить количество">+</button>
+            </div>
+            <b class="line-total"></b>
+            <div class="controls">
+                <button>Удалить</button>
+                <button class="like" aria-label="Избранное"></button>
+            </div>
+        </article>
+    </template>
+
+    <dialog id="success" aria-labelledby="confirmation">
+        <h2 id="confirmation">Заказ оформлен</h2>
+        <p id="numbers"></p>
+        <p id="pickup-time"></p>
+        <a href="/#profile" class="button">Мои заказы</a>
+        <a href="/" class="button pale">Вернуться на главную</a>
+        <a href="/checkout.html" class="button pale" id="remaining">Вернуться в корзину</a>
+    </dialog>
+</main>
+<footer></footer>
+</body>
+</html>

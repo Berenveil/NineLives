@@ -1,0 +1,161 @@
+/* Главная */
+.hero {
+    margin: 24px auto 44px;
+    background: #21130b url(/images/hero.png) center / 100% 100% no-repeat;
+    border-radius: 16px;
+    padding: 34px 56px;
+    height: 300px;
+    color: var(--gold);
+}
+.hero h1 { font-size: 60px; line-height: 64px; margin-bottom: 40px; }
+.hero .button { width: 190px; min-height: 50px; }
+.section-title h2 { font-size: 50px; line-height: 64px; }
+.section-title { margin-bottom: 24px; }
+.section-title a { font-size: 17px; font-weight: 600; }
+.more { display: flex; margin: 36px auto 0; width: 230px; height: 52px; }
+
+/* Карточки */
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.card {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    color: var(--cream);
+    background: var(--green) url(/images/frame.png) center / 100% 100% no-repeat;
+    border-radius: 16px;
+    height: 400px;
+    padding: 28px 8.5% 30px;
+}
+.view-game { width: 100%; color: var(--gold); }
+.view-game img { width: 100%; height: 164px; object-fit: contain; }
+.view-game strong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 700 24px/23px var(--title);
+    height: 50px;
+    text-wrap: balance;
+}
+.card .specs { font-size: 13px; justify-content: center; flex-wrap: nowrap; }
+.card b { font-size: 20px; margin: auto; }
+.add, .sold-out { width: 100%; min-height: 44px; }
+.add { flex-shrink: 0; }
+.button.sold-out { opacity: 1; background: #414c3c; color: var(--cream); }
+.card .stock { color: #d6decf; margin-top: 4px; font-size: 13px; }
+.card .stock[data-low=true] { color: var(--gold); }
+
+/* Каталог */
+.catalog-layout { display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: start; }
+.results { min-width: 0; }
+#games { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#filters { display: grid; gap: 24px; padding: 28px; }
+#filters input, #filters select { height: 44px; font-size: 14px; padding: 0 10px; }
+#filters fieldset { border: none; padding: 0; margin: 0; min-width: 0; }
+.range { display: flex; gap: 10px; margin-top: 8px; }
+.reset { color: var(--gold); font-size: 14px; }
+.results .tabs { margin-bottom: 22px; }
+.results .tabs button { min-width: 120px; }
+#count { margin-left: auto; color: var(--gray); }
+#open-filters { display: none; }
+
+/* Описание игры */
+#details { background: var(--green); color: var(--cream); }
+#details h2, #details .like, #details .close, #details .stock { color: var(--gold); }
+#details img { width: min(210px, 78%); height: 200px; object-fit: contain; margin: auto; }
+#details .specs { justify-content: center; font-size: 15px; }
+#details b { display: block; font-size: 22px; }
+#details .button { margin-top: 20px; }
+#details .close { left: 12px; right: auto; line-height: 40px; }
+#details .like { position: absolute; top: 10px; right: 12px; }
+@media (min-width: 701px) and (hover: hover) and (pointer: fine) {
+    .view-game img { transition: transform .2s; }
+    .view-game:hover img { transform: scale(1.035); }
+    #details .like:hover, #details .close:hover { color: white; }
+}
+
+/* Профиль */
+#profile h1 { margin: 0; }
+#logout { text-decoration: underline; }
+#profile h2 { margin: 36px 0 20px; }
+#client { margin-bottom: 12px; }
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 16px;
+    background: white;
+    margin-bottom: 12px;
+    border-radius: 14px;
+}
+.history-item img { width: 60px; height: 60px; object-fit: contain; }
+.history-item div { flex: 1; }
+.history-item p { color: var(--gray); font-size: 14px; }
+
+@media (max-width: 1210px) {
+    .grid, .catalog-layout { gap: 20px; }
+    .catalog-layout { grid-template-columns: 242px 1fr; }
+    .card .specs { font-size: 12px; gap: 8px; }
+    .view-game strong { font-size: 22px; }
+}
+@media (max-width: 1100px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero { height: 258px; padding: 32px 42px; }
+    .hero h1 { font-size: 50px; line-height: 1.06; margin-bottom: 30px; }
+}
+@media (max-width: 850px) {
+    .grid { gap: 14px; }
+    .card .minutes { display: none; }
+    .hero { height: 222px; padding: 30px; }
+    .hero h1 { font-size: 42px; margin-bottom: 22px; }
+    .section-title h2 { font-size: 42px; }
+    .card { height: 336px; padding-block: 22px; }
+    .view-game img { height: 122px; }
+    .view-game strong { font-size: 20px; line-height: 21px; height: 44px; }
+}
+@media (max-width: 700px) {
+    .hero {
+        height: clamp(164px, 37vw, 220px);
+        margin: 16px 0 24px;
+        padding: 22px 15px;
+        background-size: cover;
+        background-position: 76% center;
+        background-image: linear-gradient(90deg, #130c0485, #130c0408), url(/images/hero.png);
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        justify-content: space-between;
+    }
+    .hero h1 { font-size: clamp(24px, 6.7vw, 38px); line-height: 1.12; margin: 0; text-shadow: 0 1px 5px #130c04; }
+    .hero .button { width: 134px; min-height: 38px; font-size: 13px; }
+    .section-title { margin-bottom: 16px; }
+    .section-title h2 { font-size: 32px; line-height: 44px; }
+    .section-title a { display: none; }
+    .more { margin-top: 16px; width: 100%; height: 48px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 13px; }
+    .card { height: clamp(270px, 69vw, 370px); padding: 17px 9% 22px; border-radius: 12px; }
+    .view-game img { height: clamp(90px, 24vw, 152px); }
+    .card .stock { margin-top: 3px; font-size: 11px; }
+    .view-game strong { font-size: clamp(15px, 4vw, 21px); line-height: 1.06; height: clamp(34px, 9.2vw, 48px); }
+    .card b { font-size: clamp(16px, 4.2vw, 20px); }
+    .card .button { min-height: 37px; font-size: 13px; border-radius: 8px; }
+    .catalog-layout { display: block; position: relative; }
+    #filters { display: none; position: absolute; top: 50px; width: 100%; z-index: 1; gap: 16px; }
+    #filters.open { display: grid; }
+    .catalog-layout:has(#filters.open) { min-height: 760px; }
+    #open-filters { display: inline-flex; }
+    #open-filters[aria-expanded=true] { background: var(--gold); color: var(--green); }
+    .results .tabs { margin-bottom: 20px; }
+    .results .tabs button { flex: auto; font-size: 13px; min-width: auto; padding: 0 6px; min-height: 40px; }
+    #count { display: none; }
+    #profile h1 { font-size: 32px; }
+    .history-item { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+    .history-item img { display: none; }
+    .history-item div { grid-column: 1/-1; }
+}
+@media (max-width: 360px) {
+    .card .specs { font-size: 11px; }
+    .view-game strong { font-size: 14px; }
+    .grid { gap: 10px; }
+}

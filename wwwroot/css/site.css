@@ -1,0 +1,282 @@
+@font-face {
+    font-family: Inter;
+    src: url(/fonts/inter-latin-wght-normal.woff2);
+    font-weight: 100 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: Inter;
+    src: url(/fonts/inter-cyrillic-wght-normal.woff2);
+    font-weight: 100 900;
+    unicode-range: U+0400-045F,U+0490-0491,U+20BD;
+    font-display: swap;
+}
+@font-face {
+    font-family: Cormorant;
+    src: url(/fonts/cormorant-garamond-latin-wght-normal.woff2);
+    font-weight: 300 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: Cormorant;
+    src: url(/fonts/cormorant-garamond-cyrillic-wght-normal.woff2);
+    font-weight: 300 700;
+    unicode-range: U+0400-045F,U+0490-0491;
+    font-display: swap;
+}
+
+:root {
+    --green: #252f20;
+    --gold: #f6d59b;
+    --hover: #ffe8bb;
+    --error: #962e1f;
+    --cream: #fff9eb;
+    --gray: #656b61;
+    --line: #e2e4dc;
+    --paper: #f7f6f1;
+    --title: Cormorant, Georgia, serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font: 16px/1.5 Inter, Arial, sans-serif;
+    background: var(--paper);
+    color: var(--green);
+}
+.wrap { width: min(1216px, 100% - 64px); margin-inline: auto; }
+main { flex: 1; padding-bottom: 78px; }
+h1, h2, h3 { font: 700 56px/1.2 var(--title); margin: 0; }
+h1 { margin-bottom: 30px; }
+h2 { font-size: 36px; }
+h3 { font-size: 30px; }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+img, svg { display: block; max-width: 100%; }
+svg { width: 24px; height: 24px; }
+button, input, textarea, select { min-width: 0; }
+button {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+}
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid #ba8732; outline-offset: 3px; }
+.button, .tool, .like {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.button {
+    padding: 0 22px;
+    min-height: 48px;
+    border-radius: 10px;
+    background: var(--gold);
+    color: var(--green);
+    font-weight: 600;
+    line-height: 1.25;
+}
+.dark, .tabs [aria-pressed=true] { background: var(--green); color: white; }
+.pale { background: var(--cream); }
+.button.stars { padding-inline: 4px; gap: 12px; }
+
+/* На телефоне кнопка меняется только после выбора. */
+@media (min-width: 701px) and (hover: hover) and (pointer: fine) {
+    a, button { transition: background-color .18s, color .18s; }
+    .button:hover, .stars:focus-visible { background: var(--hover); color: var(--green); }
+    .dark:hover, .tabs [aria-pressed=true]:hover { color: white; background: #394a31; }
+
+    .stars:not(.added, [aria-current]):is(:hover, :focus-visible)::before,
+    .stars:not(.added, [aria-current]):is(:hover, :focus-visible)::after {
+        content: "";
+        background: url(/images/button-star.png) center / contain no-repeat;
+        width: 12px;
+        height: 12px;
+    }
+    #filters .button:active {
+        background: transparent;
+        color: var(--gold);
+        box-shadow: inset 0 0 0 1px var(--gold);
+    }
+    .back:hover, footer a:hover, .section-title a:hover, .reset:hover { text-decoration: underline; }
+    .tool:hover, .like:hover { color: #9c691b; }
+    #login-dialog .close:hover { color: white; }
+}
+
+.button.added, .button[aria-current] {
+    background: transparent;
+    color: var(--gold);
+    box-shadow: inset 0 0 0 1px var(--gold);
+}
+.specs { display: flex; gap: 12px; flex-wrap: wrap; }
+.specs span { white-space: nowrap; }
+.back { display: inline-block; font-size: 15px; font-weight: 500; color: var(--gray); margin: 35px 0 17px; }
+.section-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.empty { padding: 65px 24px; border-radius: 20px; background: white; text-align: center; }
+.empty p { color: var(--gray); margin: 12px 0 26px; }
+.like { width: 40px; height: 40px; }
+.like[aria-pressed=true] svg { fill: currentColor; }
+.error { background: #fff3e8; color: var(--error); border-radius: 10px; padding: 12px; font-size: 14px; }
+#notice { margin-top: 24px; }
+
+/* Шапка */
+header { background: white; border-bottom: 1px solid var(--line); }
+.top { height: 111px; display: flex; align-items: center; gap: 24px; }
+.brand { display: block; width: 176px; }
+.top .brand { margin-right: auto; }
+.catalog-link { width: 180px; margin-right: 28px; }
+.search { position: relative; width: 49%; }
+.search input { background: #f2f3ef; border: 0; height: 48px; padding-right: 54px; }
+.search button { position: absolute; right: 0; top: 0; height: 100%; padding: 0 16px; }
+.tool { position: relative; width: 48px; height: 48px; border-radius: 50%; }
+.tool svg { width: 30px; height: 30px; }
+#badge {
+    position: absolute;
+    top: 0;
+    right: -2px;
+    font: 700 12px/21px Inter, sans-serif;
+    background: var(--gold);
+    border-radius: 15px;
+    padding: 0 5px;
+    min-width: 21px;
+}
+
+/* Формы и всплывающие окна */
+label, legend { display: block; font-size: 15px; font-weight: 600; }
+input, textarea, select {
+    display: block;
+    font: 400 16px/1.4 Inter, sans-serif;
+    width: 100%;
+    padding: 0 15px;
+    height: 50px;
+    color: var(--green);
+    border: 1px solid #d6dacd;
+    background: white;
+    border-radius: 10px;
+}
+label input, label select, label textarea { margin-top: 8px; }
+textarea { min-height: 104px; padding: 14px; resize: vertical; }
+select { cursor: pointer; }
+::placeholder { color: var(--gray); opacity: 1; }
+.panel {
+    background: var(--green);
+    color: var(--cream);
+    outline: 1px solid var(--gold);
+    outline-offset: -10px;
+    border-radius: 18px;
+}
+.panel h2 { color: var(--gold); }
+.tabs { display: flex; gap: 12px; align-items: center; }
+.tabs [aria-pressed=false] { background: white; color: var(--green); border: 1px solid var(--line); }
+dialog {
+    border: 0;
+    width: min(460px, 100% - 32px);
+    border-radius: 20px;
+    color: var(--green);
+    text-align: center;
+    padding: 36px 32px;
+}
+dialog::backdrop { background: #17211499; }
+dialog p { margin: 14px auto; }
+dialog .button { width: 100%; margin-top: 12px; }
+.close { position: absolute; right: 12px; top: 10px; width: 40px; font-size: 30px; }
+
+/* Подвал */
+footer { background: var(--green); color: var(--cream); }
+.bottom { display: grid; grid-template-columns: 32fr 21fr 24fr 23fr; padding: 28px 0 35px; gap: 16px; }
+.bottom .brand { width: 166px; margin-bottom: 8px; }
+.bottom section { display: grid; align-content: start; gap: 10px; padding-top: 18px; }
+.bottom h2 { font-size: 28px; color: var(--gold); margin-bottom: 4px; }
+.bottom nav { display: none; }
+.copyright { padding: 19px; border-top: 1px solid #505b48; text-align: center; font-size: 13px; color: #d9ddce; }
+
+@media (max-width: 1150px) {
+    .top { gap: 14px; }
+    .catalog-link { width: 145px; margin-right: 0; }
+    .top .brand { width: 150px; }
+    .bottom { font-size: 14px; grid-template-columns: 1.2fr .85fr 1fr 1.2fr; }
+}
+@media (max-width: 900px) {
+    .wrap { width: calc(100% - 32px); }
+    .bottom { grid-template-columns: 1fr 1fr; }
+    .top { gap: 10px; }
+    .search { flex: 1; }
+}
+@media (max-width: 700px) {
+    body { font-size: 14px; }
+    main { padding-bottom: 36px; }
+    h1 { font-size: 38px; margin-bottom: 16px; }
+    h2 { font-size: 30px; }
+    h3 { font-size: 25px; }
+    .back { font-size: 13px; margin: 17px 0 14px; }
+    .button { font-size: 14px; padding-inline: 12px; min-height: 44px; }
+    .top { flex-wrap: wrap; height: auto; padding: 8px 0 11px; gap: 4px 8px; }
+    .top .brand { width: min(30vw,112px); }
+    .catalog-link { width: min(26vw,98px); min-height: 40px; }
+    .tool { width: min(11vw,44px); height: 44px; }
+    .search { order: 1; flex: 0 0 100%; }
+    .search input { height: 40px; font-size: 14px; }
+    .tabs { gap: 8px; }
+    .bottom { display: block; padding: 16px 0; }
+    .bottom .brand { width: 128px; margin-bottom: 0; }
+    .bottom section:not(:last-child), .bottom h2 { display: none; }
+    .bottom nav { display: flex; justify-content: space-between; color: var(--gold); margin-top: 12px; font-weight: 600; }
+    .bottom nav a { padding-block: 8px; }
+    .bottom section { padding: 12px 0 0; gap: 5px; }
+    dialog { padding: 32px 18px; }
+    .empty { padding: 42px 12px; }
+}
+
+/* Общее окно входа и регистрации */
+html:has(#login-dialog[open]) { overflow: hidden; }
+#login-dialog {
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    outline: none;
+    container-type: inline-size;
+    text-align: left;
+    overscroll-behavior: contain;
+    box-shadow: 0 16px 70px #11200c42;
+}
+#login-dialog::backdrop {
+    background: rgb(22 31 19 / 45%);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+#login-dialog .close {
+    color: var(--gold);
+    right: 7.5cqw;
+    top: 7.25cqw;
+    line-height: 40px;
+    z-index: 1;
+}
+#auth {
+    display: grid;
+    gap: 18px;
+    padding: 44px 40px 12cqw;
+    /* Берём углы карточки целиком, независимо от высоты формы. */
+    border: 1px solid transparent;
+    border-image: url(/images/frame.png) 36 / 12.857cqw stretch;
+}
+.auth-heading { text-align: center; }
+#login-title { font-size: 40px; }
+#login-hint { font-size: 14px; line-height: 1.45; margin: 8px auto 0; max-width: 290px; text-wrap: balance; }
+#auth .tabs { gap: 0; background: #3a4634; border-radius: 10px; }
+#auth .tabs button { width: 50%; min-height: 44px; background: none; color: white; border: 0; font-size: 15px; }
+#auth .tabs [aria-pressed=true] { border-radius: 10px; background: var(--gold); color: var(--green); font-weight: 600; }
+#auth .error { width: 100%; margin: 0; }
+#auth .button { margin-top: 4px; min-height: 48px; }
+@media (max-width: 540px), (max-height: 700px) {
+    #auth { gap: 14px; padding: 50px max(26px, 8cqw) max(36px, 12cqw); }
+    #login-title { font-size: 32px; }
+    #auth .tabs button, #auth label { font-size: 14px; }
+    #auth input { height: 44px; margin-top: 5px; }
+    #login-hint { font-size: 13px; }
+}

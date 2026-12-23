@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Магазин настольных игр — Nine Lives</title>
+    <link rel="icon" href="/images/logo.png">
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/index.css">
+    <script type="module" src="/js/index.js"></script>
+</head>
+<body>
+<header id="shop-header"></header>
+<main class="wrap">
+    <p id="notice" class="error" role="alert" hidden></p>
+
+    <section id="home">
+        <div class="hero">
+            <h1>Приключения<br>за одним столом</h1>
+            <a class="button" href="#catalog">Выбрать игру</a>
+        </div>
+        <div class="section-title">
+            <h2>Новые поступления</h2>
+            <a href="#catalog">Все игры</a>
+        </div>
+        <div id="new-games" class="grid"></div>
+        <a class="button dark more" href="#catalog">Открыть каталог</a>
+    </section>
+
+    <section id="catalog" hidden>
+        <a class="back" href="/">Главная</a>
+        <h1>Каталог</h1>
+        <div class="catalog-layout">
+            <form id="filters" class="panel">
+                <h2>Фильтры</h2>
+                <label>Категория
+                    <select name="category"><option value="">Все категории</option></select>
+                </label>
+                <fieldset>
+                    <legend>Цена</legend>
+                    <div class="range">
+                        <input type="number" min="0" name="min" placeholder="От" aria-label="Минимальная цена">
+                        <input type="number" min="0" name="max" placeholder="До" aria-label="Максимальная цена">
+                    </div>
+                </fieldset>
+                <label>Количество игроков
+                    <select name="players"><option value="">Любое</option></select>
+                </label>
+                <label>Возраст игрока
+                    <select name="age">
+                        <option value="">Любой</option>
+                        <option value="5">5 лет</option>
+                        <option value="7">7 лет</option>
+                        <option value="8">8 лет</option>
+                        <option value="10">10 лет</option>
+                        <option value="12">12 лет</option>
+                        <option value="16">16 лет</option>
+                        <option value="18">18 лет</option>
+                    </select>
+                </label>
+                <label>Время партии
+                    <select name="duration">
+                        <option value="">Любое</option>
+                        <option value="30">До 30 минут</option>
+                        <option value="60">До часа</option>
+                        <option value="120">До двух часов</option>
+                        <option value="long">Больше двух часов</option>
+                    </select>
+                </label>
+                <button type="submit" class="button">Применить</button>
+                <button type="reset" class="reset">Сбросить фильтры</button>
+            </form>
+            <div class="results">
+                <div class="tabs">
+                    <button class="button dark" id="open-filters" aria-expanded="false">Фильтры</button>
+                    <button class="button" id="all" aria-pressed="true">Все игры</button>
+                    <button class="button" id="one" aria-pressed="false">Для одного</button>
+                    <span id="count" aria-live="polite"></span>
+                </div>
+                <div id="games" class="grid"></div>
+                <div id="no-results" class="empty" hidden>
+                    <h2>Игры не найдены</h2>
+                    <p>Попробуйте другое название или измените фильтры.</p>
+                    <button class="button" type="reset" form="filters">Сбросить всё</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="profile" hidden>
+        <a href="/" class="back">Главная</a>
+        <div class="section-title">
+            <h1>Личный кабинет</h1>
+            <button id="logout">Выйти</button>
+        </div>
+        <p id="client"></p>
+        <h2>Мои заказы</h2>
+        <div id="history"></div>
+    </section>
+
+    <!-- Один шаблон для главной страницы и каталога -->
+    <template id="game-card">
+        <article class="card">
+            <button class="view-game">
+                <img alt="">
+                <strong></strong>
+            </button>
+            <p class="specs"></p>
+            <small class="stock"></small>
+            <b></b>
+            <button class="button add">В корзину</button>
+        </article>
+    </template>
+
+    <dialog id="details" aria-labelledby="detail-title">
+        <button class="close" aria-label="Закрыть" data-close>×</button>
+        <button class="like" aria-label="Избранное"></button>
+        <img alt="">
+        <p id="category"></p>
+        <h2 id="detail-title"></h2>
+        <p class="specs"></p>
+        <p id="description"></p>
+        <p class="stock"></p>
+        <b></b>
+        <button class="button add">В корзину</button>
+    </dialog>
+</main>
+<footer></footer>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "profiles": {
+    "NineLives": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "applicationUrl": "http://localhost:5175",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
+    },
+    "Demo": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "applicationUrl": "http://localhost:5176",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development", "Demo": "true" }
+    }
+  }
+}

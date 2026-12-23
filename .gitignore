@@ -53,3 +53,17 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Nine Lives
+bin/
+obj/
+.local/
+.vs/
+*.user
+*.sqlite*
+appsettings.Local.json
+.env
+NineLives-source.zip
+.codex/
+.aws/
+.agents/
